@@ -1,0 +1,1936 @@
+[
+  {
+    "title": "Core Router Logic",
+    "description": "Contains the main routing logic, foundational traits for data models, ID generation utilities, and core application startup configurations.",
+    "files": [
+      "hyperswitch/crates/router/src/lib.rs",
+      "hyperswitch/crates/router/build.rs",
+      "hyperswitch/crates/router/src/bin/router.rs",
+      "hyperswitch/crates/router/src/bin/scheduler.rs",
+      "hyperswitch/crates/router/src/consts.rs"
+    ]
+  },
+  {
+    "title": "Data Masking and Security",
+    "description": "Handles sensitive data masking, exposure control, and secure secret management through various strategies and integrations.",
+    "files": [
+      "hyperswitch/crates/masking/src/lib.rs",
+      "hyperswitch/crates/masking/tests/basic.rs"
+    ]
+  },
+  {
+    "title": "Common Utilities",
+    "description": "Provides a collection of widely used utilities, including ID type generation and other foundational helpers.",
+    "files": [
+      "hyperswitch/crates/common_utils/src/lib.rs"
+    ]
+  },
+  {
+    "title": "API Models and Contracts",
+    "description": "Defines the data structures for API requests and responses, covering merchant accounts, payment methods, analytics, and other core entities.",
+    "files": [
+      "hyperswitch/crates/api_models/src/lib.rs",
+      "hyperswitch/crates/api_models/src/analytics/active_payments.rs",
+      "hyperswitch/crates/api_models/src/analytics/api_event.rs",
+      "hyperswitch/crates/api_models/src/analytics/auth_events.rs",
+      "hyperswitch/crates/api_models/src/analytics/connector_events.rs",
+      "hyperswitch/crates/api_models/src/analytics/disputes.rs",
+      "hyperswitch/crates/api_models/src/analytics/frm.rs",
+      "hyperswitch/crates/api_models/src/analytics/outgoing_webhook_event.rs",
+      "hyperswitch/crates/api_models/src/analytics/payment_intents.rs",
+      "hyperswitch/crates/api_models/src/analytics/payments.rs",
+      "hyperswitch/crates/api_models/src/analytics/refunds.rs",
+      "hyperswitch/crates/api_models/src/analytics/routing_events.rs",
+      "hyperswitch/crates/api_models/src/analytics/sdk_events.rs",
+      "hyperswitch/crates/api_models/src/analytics/search.rs",
+      "hyperswitch/crates/api_models/src/api_keys.rs",
+      "hyperswitch/crates/api_models/src/events/apple_pay_certificates_migration.rs",
+      "hyperswitch/crates/api_models/src/events/chat.rs",
+      "hyperswitch/crates/api_models/src/events/connector_onboarding.rs",
+      "hyperswitch/crates/api_models/src/events/customer.rs",
+      "hyperswitch/crates/api_models/src/events/dispute.rs",
+      "hyperswitch/crates/api_models/src/events/external_service_auth.rs",
+      "hyperswitch/crates/api_models/src/events/gsm.rs",
+      "hyperswitch/crates/api_models/src/events/locker_migration.rs",
+      "hyperswitch/crates/api_models/src/events/payment.rs",
+      "hyperswitch/crates/api_models/src/events/payouts.rs",
+      "hyperswitch/crates/api_models/src/events/recon.rs",
+      "hyperswitch/crates/api_models/src/events/refund.rs",
+      "hyperswitch/crates/api_models/src/events/revenue_recovery.rs",
+      "hyperswitch/crates/api_models/src/events/routing.rs",
+      "hyperswitch/crates/api_models/src/events/user.rs",
+      "hyperswitch/crates/api_models/src/events/user_role.rs",
+      "hyperswitch/crates/api_models/src/errors/actix.rs",
+      "hyperswitch/crates/api_models/src/errors/types.rs",
+      "hyperswitch/crates/api_models/src/feature_matrix.rs",
+      "hyperswitch/crates/api_models/src/locker_migration.rs",
+      "hyperswitch/crates/api_models/src/open_router.rs",
+      "hyperswitch/crates/api_models/src/payments/additional_info.rs",
+      "hyperswitch/crates/api_models/src/payments/trait_impls.rs",
+      "hyperswitch/crates/api_models/src/payments.rs",
+      "hyperswitch/crates/api_models/src/user/dashboard_metadata.rs",
+      "hyperswitch/crates/api_models/src/user/sample_data.rs",
+      "hyperswitch/crates/api_models/src/user/theme.rs",
+      "hyperswitch/crates/api_models/src/user_role/role.rs",
+      "hyperswitch/crates/api_models/src/webhook_events.rs",
+      "hyperswitch/crates/api_models/src/lib.rs"
+    ]
+  },
+  {
+    "title": "Analytics and Reporting",
+    "description": "Encompasses modules for collecting, processing, and presenting analytics data across various domains like payments, refunds, and API events, including ClickHouse integration.",
+    "files": [
+      "hyperswitch/crates/analytics/src/lib.rs",
+      "hyperswitch/crates/analytics/src/active_payments/accumulator.rs",
+      "hyperswitch/crates/analytics/src/active_payments/core.rs",
+      "hyperswitch/crates/analytics/src/active_payments/metrics.rs",
+      "hyperswitch/crates/analytics/src/active_payments/metrics/active_payments.rs",
+      "hyperswitch/crates/analytics/src/api_event/core.rs",
+      "hyperswitch/crates/analytics/src/api_event/events.rs",
+      "hyperswitch/crates/analytics/src/api_event/filters.rs",
+      "hyperswitch/crates/analytics/src/api_event/metrics.rs",
+      "hyperswitch/crates/analytics/src/api_event/metrics/api_count.rs",
+      "hyperswitch/crates/analytics/src/api_event/metrics/latency.rs",
+      "hyperswitch/crates/analytics/src/api_event/metrics/status_code_count.rs",
+      "hyperswitch/crates/analytics/src/api_event/types.rs",
+      "hyperswitch/crates/analytics/src/auth_events/accumulator.rs",
+      "hyperswitch/crates/analytics/src/auth_events/core.rs",
+      "hyperswitch/crates/analytics/src/auth_events/filters.rs",
+      "hyperswitch/crates/analytics/src/auth_events/metrics.rs",
+      "hyperswitch/crates/analytics/src/auth_events/metrics/authentication_attempt_count.rs",
+      "hyperswitch/crates/analytics/src/auth_events/metrics/authentication_count.rs",
+      "hyperswitch/crates/analytics/src/auth_events/metrics/authentication_error_message.rs",
+      "hyperswitch/crates/analytics/src/auth_events/metrics/authentication_exemption_approved_count.rs",
+      "hyperswitch/crates/analytics/src/auth_events/metrics/authentication_exemption_requested_count.rs",
+      "hyperswitch/crates/analytics/src/auth_events/metrics/authentication_funnel.rs",
+      "hyperswitch/crates/analytics/src/auth_events/metrics/authentication_success_count.rs",
+      "hyperswitch/crates/analytics/src/auth_events/metrics/challenge_attempt_count.rs",
+      "hyperswitch/crates/analytics/src/auth_events/metrics/challenge_flow_count.rs",
+      "hyperswitch/crates/analytics/src/auth_events/metrics/challenge_success_count.rs",
+      "hyperswitch/crates/analytics/src/auth_events/metrics/frictionless_flow_count.rs",
+      "hyperswitch/crates/analytics/src/auth_events/metrics/frictionless_success_count.rs",
+      "hyperswitch/crates/analytics/src/auth_events/sankey.rs",
+      "hyperswitch/crates/analytics/src/auth_events/types.rs",
+      "hyperswitch/crates/analytics/src/connector_events/core.rs",
+      "hyperswitch/crates/analytics/src/connector_events/events.rs",
+      "hyperswitch/crates/analytics/src/disputes/accumulators.rs",
+      "hyperswitch/crates/analytics/src/disputes/core.rs",
+      "hyperswitch/crates/analytics/src/disputes/filters.rs",
+      "hyperswitch/crates/analytics/src/disputes/metrics.rs",
+      "hyperswitch/crates/analytics/src/disputes/metrics/dispute_status_metric.rs",
+      "hyperswitch/crates/analytics/src/disputes/metrics/sessionized_metrics.rs",
+      "hyperswitch/crates/analytics/src/disputes/metrics/sessionized_metrics/dispute_status_metric.rs",
+      "hyperswitch/crates/analytics/src/disputes/metrics/sessionized_metrics/total_amount_disputed.rs",
+      "hyperswitch/crates/analytics/src/disputes/metrics/sessionized_metrics/total_dispute_lost_amount.rs",
+      "hyperswitch/crates/analytics/src/disputes/metrics/total_amount_disputed.rs",
+      "hyperswitch/crates/analytics/src/disputes/metrics/total_dispute_lost_amount.rs",
+      "hyperswitch/crates/analytics/src/disputes/types.rs",
+      "hyperswitch/crates/analytics/src/frm/accumulator.rs",
+      "hyperswitch/crates/analytics/src/frm/core.rs",
+      "hyperswitch/crates/analytics/src/frm/filters.rs",
+      "hyperswitch/crates/analytics/src/frm/metrics.rs",
+      "hyperswitch/crates/analytics/src/frm/metrics/frm_blocked_rate.rs",
+      "hyperswitch/crates/analytics/src/frm/metrics/frm_triggered_attempts.rs",
+      "hyperswitch/crates/analytics/src/frm/types.rs",
+      "hyperswitch/crates/analytics/src/enums.rs",
+      "hyperswitch/crates/analytics/src/lambda_utils.rs",
+      "hyperswitch/crates/analytics/src/outgoing_webhook_event/core.rs",
+      "hyperswitch/crates/analytics/src/outgoing_webhook_event/events.rs",
+      "hyperswitch/crates/analytics/src/payment_intents/accumulator.rs",
+      "hyperswitch/crates/analytics/src/payment_intents/core.rs",
+      "hyperswitch/crates/analytics/src/payment_intents/filters.rs",
+      "hyperswitch/crates/analytics/src/payment_intents/metrics.rs",
+      "hyperswitch/crates/analytics/src/payment_intents/metrics/payment_intent_count.rs",
+      "hyperswitch/crates/analytics/src/payment_intents/metrics/payment_processed_amount.rs",
+      "hyperswitch/crates/analytics/src/payment_intents/metrics/payments_success_rate.rs",
+      "hyperswitch/crates/analytics/src/payment_intents/metrics/sessionized_metrics.rs",
+      "hyperswitch/crates/analytics/src/payment_intents/metrics/sessionized_metrics/payment_intent_count.rs",
+      "hyperswitch/crates/analytics/src/payment_intents/metrics/sessionized_metrics/payment_processed_amount.rs",
+      "hyperswitch/crates/analytics/src/payment_intents/metrics/sessionized_metrics/payments_distribution.rs",
+      "hyperswitch/crates/analytics/src/payment_intents/metrics/sessionized_metrics/payments_success_rate.rs",
+      "hyperswitch/crates/analytics/src/payment_intents/metrics/sessionized_metrics/smart_retried_amount.rs",
+      "hyperswitch/crates/analytics/src/payment_intents/metrics/sessionized_metrics/successful_smart_retries.rs",
+      "hyperswitch/crates/analytics/src/payment_intents/metrics/sessionized_metrics/total_smart_retries.rs",
+      "hyperswitch/crates/analytics/src/payment_intents/metrics/smart_retried_amount.rs",
+      "hyperswitch/crates/analytics/src/payment_intents/metrics/successful_smart_retries.rs",
+      "hyperswitch/crates/analytics/src/payment_intents/metrics/total_smart_retries.rs",
+      "hyperswitch/crates/analytics/src/payment_intents/sankey.rs",
+      "hyperswitch/crates/analytics/src/payment_intents/types.rs",
+      "hyperswitch/crates/analytics/src/payments/accumulator.rs",
+      "hyperswitch/crates/analytics/src/payments/core.rs",
+      "hyperswitch/crates/analytics/src/payments/distribution.rs",
+      "hyperswitch/crates/analytics/src/payments/distribution/payment_error_message.rs",
+      "hyperswitch/crates/analytics/src/payments/filters.rs",
+      "hyperswitch/crates/analytics/src/payments/metrics.rs",
+      "hyperswitch/crates/analytics/src/payments/metrics/avg_ticket_size.rs",
+      "hyperswitch/crates/analytics/src/payments/metrics/connector_success_rate.rs",
+      "hyperswitch/crates/analytics/src/payments/metrics/debit_routing.rs",
+      "hyperswitch/crates/analytics/src/payments/metrics/payment_count.rs",
+      "hyperswitch/crates/analytics/src/payments/metrics/payment_processed_amount.rs",
+      "hyperswitch/crates/analytics/src/payments/metrics/payment_success_count.rs",
+      "hyperswitch/crates/analytics/src/payments/metrics/retries_count.rs",
+      "hyperswitch/crates/analytics/src/payments/metrics/sessionized_metrics.rs",
+      "hyperswitch/crates/analytics/src/payments/metrics/sessionized_metrics/avg_ticket_size.rs",
+      "hyperswitch/crates/analytics/src/payments/metrics/sessionized_metrics/connector_success_rate.rs",
+      "hyperswitch/crates/analytics/src/payments/metrics/sessionized_metrics/debit_routing.rs",
+      "hyperswitch/crates/analytics/src/payments/metrics/sessionized_metrics/failure_reasons.rs",
+      "hyperswitch/crates/analytics/src/payments/metrics/sessionized_metrics/payment_count.rs",
+      "hyperswitch/crates/analytics/src/payments/metrics/sessionized_metrics/payment_processed_amount.rs",
+      "hyperswitch/crates/analytics/src/payments/metrics/sessionized_metrics/payment_success_count.rs",
+      "hyperswitch/crates/analytics/src/payments/metrics/sessionized_metrics/payments_distribution.rs",
+      "hyperswitch/crates/analytics/src/payments/metrics/sessionized_metrics/retries_count.rs",
+      "hyperswitch/crates/analytics/src/payments/metrics/sessionized_metrics/success_rate.rs",
+      "hyperswitch/crates/analytics/src/payments/metrics/success_rate.rs",
+      "hyperswitch/crates/analytics/src/payments/types.rs"
+    ]
+  },
+  {
+    "title": "Database Models (Diesel)",
+    "description": "Defines the Diesel ORM models for various entities, including addresses, API keys, authorizations, callback mappers, captures, and blocklists.",
+    "files": [
+      "hyperswitch/crates/diesel_models/src/lib.rs",
+      "hyperswitch/crates/diesel_models/src/api_keys.rs",
+      "hyperswitch/crates/diesel_models/src/generic_link.rs",
+      "hyperswitch/crates/diesel_models/src/enums.rs",
+      "hyperswitch/crates/diesel_models/src/dynamic_routing_stats.rs",
+      "hyperswitch/crates/diesel_models/src/file_metadata.rs",
+      "hyperswitch/crates/diesel_models/src/fraud_check.rs",
+      "hyperswitch/crates/diesel_models/src/merchant_connector_account.rs",
+      "hyperswitch/crates/diesel_models/src/payment_attempt.rs",
+      "hyperswitch/crates/diesel_models/src/payment_intent.rs",
+      "hyperswitch/crates/diesel_models/src/payment_method.rs",
+      "hyperswitch/crates/diesel_models/src/mod.rs"
+    ]
+  },
+  {
+    "title": "Connector Integrations (Testing)",
+    "description": "Collection of test files for various payment connector integrations, covering authorization, capture, refund, and sync functionalities.",
+    "files": [
+      "hyperswitch/crates/router/tests/connectors/aci.rs",
+      "hyperswitch/crates/test_utils/tests/connectors/aci_ui.rs",
+      "hyperswitch/crates/router/tests/connectors/adyen.rs",
+      "hyperswitch/crates/test_utils/tests/connectors/adyen_uk_ui.rs",
+      "hyperswitch/crates/test_utils/tests/connectors/adyen_uk_wh_ui.rs",
+      "hyperswitch/crates/router/tests/connectors/affirm.rs",
+      "hyperswitch/crates/router/tests/connectors/airwallex.rs",
+      "hyperswitch/crates/test_utils/tests/connectors/airwallex_ui.rs",
+      "hyperswitch/crates/router/tests/connectors/amazonpay.rs",
+      "hyperswitch/crates/router/tests/connectors/authipay.rs",
+      "hyperswitch/crates/router/tests/connectors/authorizedotnet.rs",
+      "hyperswitch/crates/test_utils/tests/connectors/authorizedotnet_ui.rs",
+      "hyperswitch/crates/test_utils/tests/connectors/authorizedotnet_wh_ui.rs",
+      "hyperswitch/crates/router/tests/connectors/bambora.rs",
+      "hyperswitch/crates/test_utils/tests/connectors/bambora_ui.rs",
+      "hyperswitch/crates/router/tests/connectors/bamboraapac.rs",
+      "hyperswitch/crates/router/tests/connectors/bankofamerica.rs",
+      "hyperswitch/crates/router/tests/connectors/barclaycard.rs",
+      "hyperswitch/crates/router/tests/connectors/billwerk.rs",
+      "hyperswitch/crates/router/tests/connectors/bitpay.rs",
+      "hyperswitch/crates/router/tests/connectors/blackhawknetwork.rs",
+      "hyperswitch/crates/router/tests/connectors/bluesnap.rs",
+      "hyperswitch/crates/test_utils/tests/connectors/bluesnap_ui.rs",
+      "hyperswitch/crates/test_utils/tests/connectors/bluesnap_wh_ui.rs",
+      "hyperswitch/crates/router/tests/connectors/boku.rs",
+      "hyperswitch/crates/router/tests/connectors/breadpay.rs",
+      "hyperswitch/crates/router/tests/connectors/calida.rs",
+      "hyperswitch/crates/router/tests/connectors/cashtocode.rs",
+      "hyperswitch/crates/router/tests/connectors/celero.rs",
+      "hyperswitch/crates/router/tests/connectors/chargebee.rs",
+      "hyperswitch/crates/router/tests/connectors/checkbook.rs",
+      "hyperswitch/crates/router/tests/connectors/checkout.rs",
+      "hyperswitch/crates/test_utils/tests/connectors/checkout_ui.rs",
+      "hyperswitch/crates/test_utils/tests/connectors/checkout_wh_ui.rs",
+      "hyperswitch/crates/router/tests/connectors/coinbase.rs",
+      "hyperswitch/crates/router/tests/connectors/coingate.rs",
+      "hyperswitch/crates/router/tests/connectors/cryptopay.rs",
+      "hyperswitch/crates/router/tests/connectors/custombilling.rs",
+      "hyperswitch/crates/router/tests/connectors/cybersource.rs",
+      "hyperswitch/crates/router/tests/connectors/datatrans.rs",
+      "hyperswitch/crates/router/tests/connectors/deutschebank.rs",
+      "hyperswitch/crates/router/tests/connectors/digitalvirgo.rs",
+      "hyperswitch/crates/router/tests/connectors/dlocal.rs",
+      "hyperswitch/crates/router/tests/connectors/dummyconnector.rs",
+      "hyperswitch/crates/router/tests/connectors/dwolla.rs",
+      "hyperswitch/crates/router/tests/connectors/ebanx.rs",
+      "hyperswitch/crates/router/tests/connectors/elavon.rs",
+      "hyperswitch/crates/router/tests/connectors/envoy.rs",
+      "hyperswitch/crates/router/tests/connectors/facilitapay.rs",
+      "hyperswitch/crates/router/tests/connectors/finix.rs",
+      "hyperswitch/crates/router/tests/connectors/fiserv.rs",
+      "hyperswitch/crates/router/tests/connectors/fiservemea.rs",
+      "hyperswitch/crates/router/tests/connectors/fiuu.rs",
+      "hyperswitch/crates/router/tests/connectors/flexiti.rs",
+      "hyperswitch/crates/router/tests/connectors/forte.rs",
+      "hyperswitch/crates/router/tests/connectors/getnet.rs",
+      "hyperswitch/crates/router/tests/connectors/gigadat.rs",
+      "hyperswitch/crates/router/tests/connectors/globalpay.rs",
+      "hyperswitch/crates/test_utils/tests/connectors/globalpay_ui.rs",
+      "hyperswitch/crates/router/tests/connectors/globepay.rs",
+      "hyperswitch/crates/router/tests/connectors/gocardless.rs",
+      "hyperswitch/crates/router/tests/connectors/gpayments.rs",
+      "hyperswitch/crates/router/tests/connectors/helcim.rs",
+      "hyperswitch/crates/router/tests/connectors/hipay.rs",
+      "hyperswitch/crates/router/tests/connectors/hyperswitch_vault.rs",
+      "hyperswitch/crates/router/tests/connectors/hyperwallet.rs",
+      "hyperswitch/crates/router/tests/connectors/iatapay.rs",
+      "hyperswitch/crates/router/tests/connectors/inespay.rs",
+      "hyperswitch/crates/router/tests/connectors/itaubank.rs",
+      "hyperswitch/crates/router/tests/connectors/jpmorgan.rs",
+      "hyperswitch/crates/router/tests/connectors/juspaythreedsserver.rs",
+      "hyperswitch/crates/router/tests/connectors/katapult.rs",
+      "hyperswitch/crates/router/tests/connectors/loonio.rs",
+      "hyperswitch/crates/router/tests/connectors/mifinity.rs",
+      "hyperswitch/crates/router/tests/connectors/mollie.rs",
+      "hyperswitch/crates/test_utils/tests/connectors/mollie_ui.rs",
+      "hyperswitch/crates/router/tests/connectors/moneris.rs",
+      "hyperswitch/crates/router/tests/connectors/mpgs.rs",
+      "hyperswitch/crates/router/tests/connectors/multisafepay.rs",
+      "hyperswitch/crates/test_utils/tests/connectors/multisafepay_ui.rs",
+      "hyperswitch/crates/router/tests/connectors/netcetera.rs",
+      "hyperswitch/crates/router/tests/connectors/nexinets.rs",
+      "hyperswitch/crates/test_utils/tests/connectors/nexinets_ui.rs",
+      "hyperswitch/crates/router/tests/connectors/nexixpay.rs",
+      "hyperswitch/crates/router/tests/connectors/nmi.rs",
+      "hyperswitch/crates/router/tests/connectors/nomupay.rs",
+      "hyperswitch/crates/router/tests/connectors/noon.rs",
+      "hyperswitch/crates/test_utils/tests/connectors/noon_ui.rs",
+      "hyperswitch/crates/router/tests/connectors/nordea.rs",
+      "hyperswitch/crates/router/tests/connectors/novalnet.rs",
+      "hyperswitch/crates/router/tests/connectors/nuvei.rs",
+      "hyperswitch/crates/test_utils/tests/connectors/nuvei_ui.rs",
+      "hyperswitch/crates/router/tests/connectors/opayo.rs",
+      "hyperswitch/crates/router/tests/connectors/opennode.rs",
+      "hyperswitch/crates/router/tests/connectors/paybox.rs",
+      "hyperswitch/crates/router/tests/connectors/payeezy.rs",
+      "hyperswitch/crates/router/tests/connectors/payjustnow.rs",
+      "hyperswitch/crates/router/tests/connectors/payload.rs",
+      "hyperswitch/crates/router/tests/connectors/payme.rs",
+      "hyperswitch/crates/router/tests/connectors/payone.rs",
+      "hyperswitch/crates/router/tests/connectors/paypal.rs",
+      "hyperswitch/crates/test_utils/tests/connectors/paypal_ui.rs",
+      "hyperswitch/crates/router/tests/connectors/paysafe.rs",
+      "hyperswitch/crates/router/tests/connectors/paystack.rs",
+      "hyperswitch/crates/router/tests/connectors/paytm.rs",
+      "hyperswitch/crates/router/tests/connectors/payu.rs",
+      "hyperswitch/crates/test_utils/tests/connectors/payu_ui.rs",
+      "hyperswitch/crates/router/tests/connectors/peachpayments.rs",
+      "hyperswitch/crates/router/tests/connectors/phonepe.rs",
+      "hyperswitch/crates/router/tests/connectors/placetopay.rs",
+      "hyperswitch/crates/router/tests/connectors/plaid.rs",
+      "hyperswitch/crates/router/tests/connectors/unified_authentication_service.rs",
+      "hyperswitch/crates/router/tests/connectors/vgs.rs",
+      "hyperswitch/crates/router/tests/connectors/volt.rs",
+      "hyperswitch/crates/router/tests/connectors/wellsfargo.rs",
+      "hyperswitch/crates/router/tests/connectors/wellsfargopayout.rs",
+      "hyperswitch/crates/router/tests/connectors/wise.rs",
+      "hyperswitch/crates/router/tests/connectors/worldline.rs",
+      "hyperswitch/crates/test_utils/tests/connectors/worldline_ui.rs",
+      "hyperswitch/crates/router/tests/connectors/worldpay.rs",
+      "hyperswitch/crates/router/tests/connectors/worldpayvantiv.rs",
+      "hyperswitch/crates/router/tests/connectors/worldpayxml.rs",
+      "hyperswitch/crates/router/tests/connectors/xendit.rs",
+      "hyperswitch/crates/router/tests/connectors/zen.rs",
+      "hyperswitch/crates/test_utils/tests/connectors/zen_ui.rs",
+      "hyperswitch/crates/router/tests/connectors/zift.rs",
+      "hyperswitch/crates/router/tests/connectors/zsl.rs"
+    ]
+  },
+  {
+    "title": "External Service Integrations",
+    "description": "Modules for integrating with external services such as AWS KMS for key management and CRM systems, handling configuration and client implementations.",
+    "files": [
+      "hyperswitch/crates/external_services/src/lib.rs",
+      "hyperswitch/crates/external_services/src/aws_kms/core.rs",
+      "hyperswitch/crates/external_services/src/aws_kms/implementers.rs",
+      "hyperswitch/crates/external_services/src/email/no_email.rs",
+      "hyperswitch/crates/external_services/src/email/ses.rs",
+      "hyperswitch/crates/external_services/src/email/smtp.rs",
+      "hyperswitch/crates/external_services/src/file_storage.rs",
+      "hyperswitch/crates/external_services/src/file_storage/aws_s3.rs",
+      "hyperswitch/crates/external_services/src/file_storage/file_system.rs",
+      "hyperswitch/crates/external_services/src/grpc_client.rs",
+      "hyperswitch/crates/external_services/src/grpc_client/dynamic_routing.rs",
+      "hyperswitch/crates/external_services/src/grpc_client/dynamic_routing/contract_routing_client.rs",
+      "hyperswitch/crates/external_services/src/grpc_client/elimination_based_client.rs",
+      "hyperswitch/crates/external_services/src/grpc_client/success_rate_client.rs",
+      "hyperswitch/crates/external_services/src/grpc_client/health_check_client.rs",
+      "hyperswitch/crates/external_services/src/grpc_client/revenue_recovery.rs",
+      "hyperswitch/crates/external_services/src/grpc_client/revenue_recovery/recovery_decider_client.rs",
+      "hyperswitch/crates/external_services/src/grpc_client/unified_connector_service.rs",
+      "hyperswitch/crates/external_services/src/hashicorp_vault/core.rs",
+      "hyperswitch/crates/external_services/src/hashicorp_vault/implementers.rs",
+      "hyperswitch/crates/external_services/src/http_client/client.rs",
+      "hyperswitch/crates/external_services/src/http_client/metrics.rs",
+      "hyperswitch/crates/external_services/src/http_client/request.rs",
+      "hyperswitch/crates/external_services/src/managers/encryption_management.rs",
+      "hyperswitch/crates/external_services/src/managers/secrets_management.rs",
+      "hyperswitch/crates/external_services/src/no_encryption/core.rs",
+      "hyperswitch/crates/external_services/src/no_encryption/implementers.rs",
+      "hyperswitch/crates/external_services/src/utils.rs"
+    ]
+  },
+  {
+    "title": "Euclid Rule Engine",
+    "description": "Contains the backend components for the Euclid rule engine, including interpreters and input/output structures for rule processing.",
+    "files": [
+      "hyperswitch/crates/euclid/src/backend.rs",
+      "hyperswitch/crates/euclid/src/backend/inputs.rs",
+      "hyperswitch/crates/euclid/src/backend/interpreter.rs",
+      "hyperswitch/crates/euclid/src/backend/interpreter/types.rs",
+      "hyperswitch/crates/euclid/src/backend/vir_interpreter.rs",
+      "hyperswitch/crates/euclid/src/backend/vir_interpreter/types.rs",
+      "hyperswitch/crates/euclid/benches/backends.rs",
+      "hyperswitch/crates/euclid/src/dssa/analyzer.rs",
+      "hyperswitch/crates/euclid/src/dssa/graph.rs",
+      "hyperswitch/crates/euclid/src/dssa/state_machine.rs",
+      "hyperswitch/crates/euclid/src/dssa/truth.rs",
+      "hyperswitch/crates/euclid/src/dssa/types.rs",
+      "hyperswitch/crates/euclid/src/dssa/utils.rs",
+      "hyperswitch/crates/euclid/src/frontend/ast.rs",
+      "hyperswitch/crates/euclid/src/frontend/ast/lowering.rs",
+      "hyperswitch/crates/euclid/src/frontend/ast/parser.rs",
+      "hyperswitch/crates/euclid/src/frontend/dir.rs",
+      "hyperswitch/crates/euclid/src/frontend/dir/enums.rs",
+      "hyperswitch/crates/euclid/src/frontend/dir/lowering.rs",
+      "hyperswitch/crates/euclid/src/frontend/dir/transformers.rs",
+      "hyperswitch/crates/euclid/src/frontend/vir.rs",
+      "hyperswitch/crates/euclid/src/lib.rs",
+      "hyperswitch/crates/euclid/src/types.rs"
+    ]
+  },
+  {
+    "title": "Hyperswitch Interfaces",
+    "description": "Defines common traits and interfaces used across the Hyperswitch codebase for various functionalities including authentication, disputes, files, fraud checks, payments, payouts, refunds, and subscriptions.",
+    "files": [
+      "hyperswitch/crates/hyperswitch_interfaces/src/lib.rs",
+      "hyperswitch/crates/hyperswitch_interfaces/src/api/authentication.rs",
+      "hyperswitch/crates/hyperswitch_interfaces/src/api/authentication_v2.rs",
+      "hyperswitch/crates/hyperswitch_interfaces/src/api/disputes.rs",
+      "hyperswitch/crates/hyperswitch_interfaces/src/api/disputes_v2.rs",
+      "hyperswitch/crates/hyperswitch_interfaces/src/api/files.rs",
+      "hyperswitch/crates/hyperswitch_interfaces/src/api/files_v2.rs",
+      "hyperswitch/crates/hyperswitch_interfaces/src/api/fraud_check.rs",
+      "hyperswitch/crates/hyperswitch_interfaces/src/api/fraud_check_v2.rs",
+      "hyperswitch/crates/hyperswitch_interfaces/src/api/gateway.rs",
+      "hyperswitch/crates/hyperswitch_interfaces/src/api/payments.rs",
+      "hyperswitch/crates/hyperswitch_interfaces/src/api/payments_v2.rs",
+      "hyperswitch/crates/hyperswitch_interfaces/src/api/payouts.rs",
+      "hyperswitch/crates/hyperswitch_interfaces/src/api/payouts_v2.rs",
+      "hyperswitch/crates/hyperswitch_interfaces/src/api/refunds.rs",
+      "hyperswitch/crates/hyperswitch_interfaces/src/api/refunds_v2.rs",
+      "hyperswitch/crates/hyperswitch_interfaces/src/api/revenue_recovery.rs",
+      "hyperswitch/crates/hyperswitch_interfaces/src/api/revenue_recovery_v2.rs",
+      "hyperswitch/crates/hyperswitch_interfaces/src/api/subscriptions.rs",
+      "hyperswitch/crates/hyperswitch_interfaces/src/api/subscriptions_v2.rs",
+      "hyperswitch/crates/hyperswitch_interfaces/src/api/vault.rs",
+      "hyperswitch/crates/hyperswitch_interfaces/src/api/vault_v2.rs",
+      "hyperswitch/crates/hyperswitch_interfaces/src/connector_integration_interface.rs",
+      "hyperswitch/crates/hyperswitch_interfaces/src/encryption_interface.rs",
+      "hyperswitch/crates/hyperswitch_interfaces/src/integrity.rs",
+      "hyperswitch/crates/hyperswitch_interfaces/src/unified_connector_service/transformers.rs"
+    ]
+  },
+  {
+    "title": "HyperSwitch Domain Models",
+    "description": "Defines the core domain models used throughout the Hyperswitch system, including conversions, card testing data, card network tokenization, connector parameters, and configurations.",
+    "files": [
+      "hyperswitch/crates/hyperswitch_domain_models/src/lib.rs",
+      "hyperswitch/crates/hyperswitch_domain_models/src/errors/api_error_response.rs",
+      "hyperswitch/crates/hyperswitch_domain_models/src/ext_traits.rs",
+      "hyperswitch/crates/hyperswitch_domain_models/src/network_tokenization.rs",
+      "hyperswitch/crates/hyperswitch_domain_models/src/payment_methods.rs",
+      "hyperswitch/crates/hyperswitch_domain_models/src/payments/payment_attempt.rs",
+      "hyperswitch/crates/hyperswitch_domain_models/src/payments/payment_intent.rs",
+      "hyperswitch/crates/hyperswitch_domain_models/src/payments/split_payments.rs",
+      "hyperswitch/crates/hyperswitch_domain_models/src/payouts/payout_attempt.rs",
+      "hyperswitch/crates/hyperswitch_domain_models/src/payouts/payouts.rs"
+    ]
+  },
+  {
+    "title": "Redis Integration",
+    "description": "Manages Redis client connections, commands, and interfaces for various Redis data structures and operations.",
+    "files": [
+      "hyperswitch/crates/redis_interface/src/lib.rs",
+      "hyperswitch/crates/redis_interface/src/commands.rs"
+    ]
+  },
+  {
+    "title": "Connector Configurations",
+    "description": "Defines data structures for various connector-specific configurations and payloads, such as Apple Pay, Google Pay, and dashboard settings.",
+    "files": [
+      "hyperswitch/crates/connector_configs/src/lib.rs"
+    ]
+  },
+  {
+    "title": "Stripe Compatibility Layer",
+    "description": "Provides an API compatibility layer for Stripe, including customer management, payment intents, refunds, setup intents, and webhook handling.",
+    "files": [
+      "hyperswitch/crates/router/src/compatibility/stripe.rs",
+      "hyperswitch/crates/router/src/compatibility/stripe/app.rs",
+      "hyperswitch/crates/router/src/compatibility/stripe/customers.rs",
+      "hyperswitch/crates/router/src/compatibility/stripe/customers/types.rs",
+      "hyperswitch/crates/router/src/compatibility/stripe/errors.rs",
+      "hyperswitch/crates/router/src/compatibility/stripe/payment_intents.rs",
+      "hyperswitch/crates/router/src/compatibility/stripe/payment_intents/types.rs",
+      "hyperswitch/crates/router/src/compatibility/stripe/refunds.rs",
+      "hyperswitch/crates/router/src/compatibility/stripe/refunds/types.rs",
+      "hyperswitch/crates/router/src/compatibility/stripe/setup_intents.rs",
+      "hyperswitch/crates/router/src/compatibility/stripe/setup_intents/types.rs",
+      "hyperswitch/crates/router/src/compatibility/stripe/webhooks.rs",
+      "hyperswitch/crates/router/src/compatibility/wrap.rs"
+    ]
+  },
+  {
+    "title": "Decision Management",
+    "description": "Handles decision manager configurations and related API models for rule processing and conditional logic.",
+    "files": [
+      "hyperswitch/crates/api_models/src/lib.rs"
+    ]
+  },
+  {
+    "title": "Storage Implementation (General)",
+    "description": "Provides core storage interfaces and implementations for various data types, including database configurations and master key management.",
+    "files": [
+      "hyperswitch/crates/storage_impl/src/lib.rs",
+      "hyperswitch/crates/storage_impl/src/customers.rs",
+      "hyperswitch/crates/storage_impl/src/database/store.rs",
+      "hyperswitch/crates/storage_impl/src/mock_db/payment_attempt.rs",
+      "hyperswitch/crates/storage_impl/src/mock_db/payment_intent.rs",
+      "hyperswitch/crates/storage_impl/src/mock_db/payout_attempt.rs",
+      "hyperswitch/crates/storage_impl/src/mock_db/payouts.rs",
+      "hyperswitch/crates/storage_impl/src/mock_db/redis_conn.rs",
+      "hyperswitch/crates/storage_impl/src/payments/payment_attempt.rs"
+    ]
+  },
+  {
+    "title": "Configuration Management",
+    "description": "Manages application settings, configurations for connectors, payment methods, and includes validation logic.",
+    "files": [
+      "hyperswitch/crates/router/src/configs/defaults.rs",
+      "hyperswitch/crates/router/src/configs/defaults/payout_required_fields.rs",
+      "hyperswitch/crates/payment_methods/src/configs/payment_connector_required_fields.rs",
+      "hyperswitch/crates/router/src/configs/secrets_transformers.rs",
+      "hyperswitch/crates/router/src/configs/settings.rs",
+      "hyperswitch/crates/router/src/configs/validations.rs"
+    ]
+  },
+  {
+    "title": "Database Connection Management",
+    "description": "Provides utilities for managing database connections, including PostgreSQL and Redis, for both read and write operations.",
+    "files": [
+      "hyperswitch/crates/router/src/lib.rs"
+    ]
+  },
+  {
+    "title": "Connector Utilities",
+    "description": "Contains utility functions and traits specific to payment connectors, including data conversion, error handling, and payment method mapping.",
+    "files": [
+      "hyperswitch/crates/router/src/connector/utils.rs",
+      "hyperswitch/crates/test_utils/src/lib.rs"
+    ]
+  },
+  {
+    "title": "Plaid Payment Method Authentication",
+    "description": "Implements the Plaid connector for payment method authentication, including transformers for API requests and responses.",
+    "files": [
+      "hyperswitch/crates/pm_auth/src/connector/plaid.rs",
+      "hyperswitch/crates/pm_auth/src/connector/plaid/transformers.rs"
+    ]
+  },
+  {
+    "title": "Hyperswitch Connectors (Core)",
+    "description": "The main module for Hyperswitch connectors, defining common traits and housing individual connector implementations.",
+    "files": [
+      "hyperswitch/crates/hyperswitch_connectors/src/lib.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/aci.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/aci/aci_result_codes.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/aci/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/adyen.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/adyen/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/adyenplatform.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/adyenplatform/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/adyenplatform/transformers/payouts.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/affirm.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/affirm/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/airwallex.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/airwallex/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/amazonpay.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/amazonpay/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/archipel.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/archipel/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/authipay.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/authipay/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/authorizedotnet.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/authorizedotnet/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/bambora.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/bambora/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/bamboraapac.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/bamboraapac/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/bankofamerica.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/bankofamerica/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/barclaycard.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/barclaycard/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/billwerk.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/billwerk/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/bitpay.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/bitpay/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/blackhawknetwork.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/blackhawknetwork/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/bluesnap.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/bluesnap/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/boku.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/boku/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/breadpay.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/breadpay/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/calida.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/calida/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/cashtocode.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/cashtocode/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/celero.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/celero/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/chargebee.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/chargebee/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/checkbook.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/checkbook/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/checkout.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/checkout/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/coinbase.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/coinbase/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/coingate.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/coingate/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/cryptopay.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/cryptopay/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/ctp_mastercard.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/custombilling.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/custombilling/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/cybersource.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/cybersource/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/datatrans.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/datatrans/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/deutschebank.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/deutschebank/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/digitalvirgo.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/digitalvirgo/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/dlocal.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/dlocal/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/dummyconnector.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/dummyconnector/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/dwolla.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/dwolla/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/ebanx.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/ebanx/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/elavon.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/elavon/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/envoy.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/envoy/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/facilitapay.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/facilitapay/requests.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/facilitapay/responses.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/facilitapay/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/finix.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/finix/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/finix/transformers/request.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/finix/transformers/response.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/fiserv.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/fiserv/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/fiservemea.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/fiservemea/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/fiuu.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/fiuu/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/flexiti.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/flexiti/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/forte.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/forte/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/getnet.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/getnet/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/gigadat.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/gigadat/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/globalpay.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/globalpay/requests.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/globalpay/response.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/globalpay/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/globepay.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/globepay/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/gocardless.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/gocardless/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/gpayments.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/gpayments/gpayments_types.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/gpayments/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/helcim.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/helcim/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/hipay.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/hipay/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/hyperswitch_vault.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/hyperswitch_vault/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/hyperwallet.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/hyperwallet/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/iatapay.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/iatapay/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/inespay.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/inespay/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/itaubank.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/itaubank/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/jpmorgan.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/jpmorgan/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/juspaythreedsserver.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/juspaythreedsserver/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/katapult.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/katapult/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/klarna.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/klarna/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/loonio.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/loonio/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/mifinity.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/mifinity/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/mollie.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/mollie/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/moneris.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/moneris/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/mpgs.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/mpgs/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/multisafepay.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/multisafepay/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/netcetera.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/netcetera/netcetera_types.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/netcetera/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/nexinets.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/nexinets/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/nexixpay.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/nexixpay/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/nmi.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/nmi/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/nomupay.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/nomupay/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/noon.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/noon/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/nordea.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/nordea/requests.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/nordea/responses.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/nordea/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/novalnet.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/novalnet/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/nuvei.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/nuvei/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/opayo.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/opayo/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/opennode.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/opennode/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/paybox.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/paybox/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/payeezy.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/payeezy/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/payjustnow.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/payjustnow/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/payload.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/payload/requests.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/payload/responses.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/payload/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/payme.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/payme/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/payone.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/payone/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/paypal.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/paypal/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/paysafe.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/paysafe/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/paystack.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/paystack/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/paytm.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/paytm/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/payu.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/payu/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/peachpayments.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/peachpayments/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/phonepe.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/phonepe/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/placetopay.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/placetopay/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/plaid.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/plaid/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/powertranz.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/powertranz/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/prophetpay.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/prophetpay/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/rapyd.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/rapyd/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/razorpay.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/razorpay/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/recurly.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/recurly/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/redsys.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/redsys/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/riskified.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/riskified/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/riskified/transformers/api.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/riskified/transformers/auth.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/santander.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/santander/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/shift4.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/shift4/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/sift.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/sift/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/signifyd.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/signifyd/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/signifyd/transformers/api.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/signifyd/transformers/auth.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/silverflow.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/silverflow/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/square.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/square/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/stax.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/stax/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/stripe.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/stripe/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/stripe/transformers/connect.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/stripebilling.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/stripebilling/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/taxjar.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/taxjar/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/tesouro.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/tesouro/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/tesouro/transformers/tesouro_queries.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/threedsecureio.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/threedsecureio/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/thunes.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/thunes/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/tokenex.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/tokenex/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/tokenio.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/tokenio/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/trustpay.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/trustpay/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/trustpayments.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/trustpayments/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/tsys.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/tsys/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/unified_authentication_service.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/unified_authentication_service/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/vgs.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/vgs/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/volt.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/volt/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/wellsfargo.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/wellsfargo/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/wellsfargopayout.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/wellsfargopayout/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/wise.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/wise/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/worldline.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/worldline/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/worldpay.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/worldpay/payout_requests.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/worldpay/payout_response.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/worldpay/payout_transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/worldpay/requests.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/worldpay/response.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/worldpay/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/worldpayvantiv.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/worldpayvantiv/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/worldpayxml.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/worldpayxml/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/xendit.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/xendit/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/zen.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/zen/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/zift.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/zift/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/zsl.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/connectors/zsl/transformers.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/constants.rs",
+      "hyperswitch/crates/hyperswitch_connectors/src/default_implementations.rs",
+      "hyperswitch/connector-template/mod.rs"
+    ]
+  },
+  {
+    "title": "Scheduler and Process Tracking",
+    "description": "Manages scheduled tasks, process tracking, and workflow definitions for background jobs.",
+    "files": [
+      "hyperswitch/crates/scheduler/src/lib.rs",
+      "hyperswitch/crates/scheduler/src/consumer/types.rs",
+      "hyperswitch/crates/scheduler/src/consumer/types/batch.rs",
+      "hyperswitch/crates/scheduler/src/consumer/types/process_data.rs",
+      "hyperswitch/crates/scheduler/src/consumer/workflows.rs",
+      "hyperswitch/crates/scheduler/src/db/process_tracker.rs",
+      "hyperswitch/crates/scheduler/src/db/queue.rs"
+    ]
+  },
+  {
+    "title": "Payment Methods Core",
+    "description": "Handles the core logic for payment methods, including creation, retrieval, updates, and migration functionalities.",
+    "files": [
+      "hyperswitch/crates/payment_methods/src/lib.rs",
+      "hyperswitch/crates/payment_methods/src/core/migration.rs",
+      "hyperswitch/crates/payment_methods/src/core/migration/payment_methods.rs"
+    ]
+  },
+  {
+    "title": "Currency Conversion",
+    "description": "Provides utilities for currency conversion and exchange rate management.",
+    "files": [
+      "hyperswitch/crates/currency_conversion/src/conversion.rs"
+    ]
+  },
+  {
+    "title": "OpenSearch Constants",
+    "description": "Defines constants related to OpenSearch indexes, specifically for analytics search.",
+    "files": [
+      "hyperswitch/crates/router/src/consts/opensearch.rs"
+    ]
+  },
+  {
+    "title": "User Constants",
+    "description": "Defines constants specific to user management, such as maximum allowed merchant name length.",
+    "files": [
+      "hyperswitch/crates/router/src/consts/user.rs"
+    ]
+  },
+  {
+    "title": "User Role Constants",
+    "description": "Defines constants specific to user roles within the system.",
+    "files": [
+      "hyperswitch/crates/router/src/consts/user_role.rs"
+    ]
+  },
+  {
+    "title": "Router Core Admin",
+    "description": "Core logic for administrative tasks including merchant, connector, and profile management.",
+    "files": [
+      "hyperswitch/crates/router/src/core/admin.rs"
+    ]
+  },
+  {
+    "title": "Router Core API Keys",
+    "description": "Core logic for managing API keys, including creation, retrieval, updates, and revocation.",
+    "files": [
+      "hyperswitch/crates/router/src/core/api_keys.rs"
+    ]
+  },
+  {
+    "title": "Router Core API Locking",
+    "description": "Handles API locking mechanisms to prevent race conditions or unauthorized access.",
+    "files": [
+      "hyperswitch/crates/router/src/core/api_locking.rs"
+    ]
+  },
+  {
+    "title": "Router Core Apple Pay Certificates Migration",
+    "description": "Handles the migration process for Apple Pay certificates.",
+    "files": [
+      "hyperswitch/crates/router/src/core/apple_pay_certificates_migration.rs"
+    ]
+  },
+  {
+    "title": "Router Core Authentication",
+    "description": "Manages core authentication flows, including pre-authentication, post-authentication, and related transformations.",
+    "files": [
+      "hyperswitch/crates/router/src/core/authentication.rs",
+      "hyperswitch/crates/router/src/core/authentication/transformers.rs",
+      "hyperswitch/crates/router/src/core/authentication/types.rs",
+      "hyperswitch/crates/router/src/core/authentication/utils.rs"
+    ]
+  },
+  {
+    "title": "Router Core Subscriptions Billing",
+    "description": "Handles billing processing for subscriptions.",
+    "files": [
+      "hyperswitch/crates/subscriptions/src/core/billing_processor_handler.rs"
+    ]
+  },
+  {
+    "title": "Router Core Blocklist",
+    "description": "Manages blocklist functionalities including adding/removing entries, listing, and toggling guards.",
+    "files": [
+      "hyperswitch/crates/router/src/core/blocklist.rs",
+      "hyperswitch/crates/router/src/core/blocklist/transformers.rs",
+      "hyperswitch/crates/router/src/core/blocklist/utils.rs"
+    ]
+  },
+  {
+    "title": "Router Core Cache Management",
+    "description": "Provides utilities for invalidating cache entries within the router.",
+    "files": [
+      "hyperswitch/crates/router/src/core/cache.rs"
+    ]
+  },
+  {
+    "title": "Router Core Card Testing Guard",
+    "description": "Manages card testing guard features including validation and fingerprint generation.",
+    "files": [
+      "hyperswitch/crates/router/src/core/card_testing_guard.rs",
+      "hyperswitch/crates/router/src/core/card_testing_guard/utils.rs"
+    ]
+  },
+  {
+    "title": "Router Core Cards Info",
+    "description": "Handles the creation, retrieval, and updating of card information records.",
+    "files": [
+      "hyperswitch/crates/router/src/core/cards_info.rs"
+    ]
+  },
+  {
+    "title": "Router Core Chat",
+    "description": "Manages chat conversations and integrates with Hyperswitch AI workflows.",
+    "files": [
+      "hyperswitch/crates/router/src/core/chat.rs"
+    ]
+  },
+  {
+    "title": "Router Core Conditional Config",
+    "description": "Manages conditional configurations and decision manager requests.",
+    "files": [
+      "hyperswitch/crates/router/src/core/conditional_config.rs"
+    ]
+  },
+  {
+    "title": "Router Core Configurations",
+    "description": "Provides functions for setting, reading, updating, and deleting various application configurations.",
+    "files": [
+      "hyperswitch/crates/router/src/core/configs.rs"
+    ]
+  },
+  {
+    "title": "Router Core Connector Onboarding",
+    "description": "Handles the onboarding process for connectors, including action URL generation and status synchronization.",
+    "files": [
+      "hyperswitch/crates/router/src/core/connector_onboarding.rs",
+      "hyperswitch/crates/router/src/core/connector_onboarding/paypal.rs"
+    ]
+  },
+  {
+    "title": "Router Core Connector Validation",
+    "description": "Provides validation logic for connector authentication types and metadata.",
+    "files": [
+      "hyperswitch/crates/router/src/core/connector_validation.rs"
+    ]
+  },
+  {
+    "title": "Router Core Currency",
+    "description": "Manages currency-related operations, including forex retrieval and conversion.",
+    "files": [
+      "hyperswitch/crates/router/src/core/currency.rs"
+    ]
+  },
+  {
+    "title": "Router Core Customers",
+    "description": "Handles customer-related operations such as creation, retrieval, listing, updating, and deletion.",
+    "files": [
+      "hyperswitch/crates/router/src/core/customers.rs",
+      "hyperswitch/crates/router/tests/customers.rs"
+    ]
+  },
+  {
+    "title": "Router Core Debit Routing",
+    "description": "Implements logic for debit routing decisions based on payment methods and connector configurations.",
+    "files": [
+      "hyperswitch/crates/router/src/core/debit_routing.rs"
+    ]
+  },
+  {
+    "title": "Router Core Disputes",
+    "description": "Manages the lifecycle of disputes, including retrieval, acceptance, evidence submission, and synchronization.",
+    "files": [
+      "hyperswitch/crates/router/src/core/disputes.rs",
+      "hyperswitch/crates/router/src/core/disputes/transformers.rs"
+    ]
+  },
+  {
+    "title": "Router Core Encryption",
+    "description": "Manages encryption key transfers and key service requests for merchant and user data.",
+    "files": [
+      "hyperswitch/crates/router/src/core/encryption.rs"
+    ]
+  },
+  {
+    "title": "Router Core Error Handling",
+    "description": "Defines custom error types and utilities for consistent error handling across the router.",
+    "files": [
+      "hyperswitch/crates/router/src/core/errors.rs",
+      "hyperswitch/crates/router/src/core/errors/chat.rs",
+      "hyperswitch/crates/router/src/core/errors/customers_error_response.rs",
+      "hyperswitch/crates/router/src/core/errors/error_handlers.rs",
+      "hyperswitch/crates/router/src/core/errors/transformers.rs",
+      "hyperswitch/crates/router/src/core/errors/user.rs",
+      "hyperswitch/crates/router/src/core/errors/user/sample_data.rs",
+      "hyperswitch/crates/router/src/core/errors/utils.rs"
+    ]
+  },
+  {
+    "title": "Router Core External Service Authentication",
+    "description": "Manages generation, signing out, and verification of external service tokens.",
+    "files": [
+      "hyperswitch/crates/router/src/core/external_service_auth.rs"
+    ]
+  },
+  {
+    "title": "Router Core Files Management",
+    "description": "Handles file-related operations suchs as creation, deletion, retrieval, and associated helpers.",
+    "files": [
+      "hyperswitch/crates/router/src/core/files.rs",
+      "hyperswitch/crates/router/src/core/files/helpers.rs"
+    ]
+  },
+  {
+    "title": "Router Core Fraud Check",
+    "description": "Integrates fraud check services, including pre and post-payment fraud analysis and fulfillment processes.",
+    "files": [
+      "hyperswitch/crates/router/src/core/fraud_check.rs",
+      "hyperswitch/crates/router/src/core/fraud_check/flows.rs",
+      "hyperswitch/crates/router/src/core/fraud_check/flows/checkout_flow.rs",
+      "hyperswitch/crates/router/src/core/fraud_check/flows/fulfillment_flow.rs",
+      "hyperswitch/crates/router/src/core/fraud_check/flows/record_return.rs",
+      "hyperswitch/crates/router/src/core/fraud_check/flows/sale_flow.rs",
+      "hyperswitch/crates/router/src/core/fraud_check/flows/transaction_flow.rs",
+      "hyperswitch/crates/router/src/core/fraud_check/operation.rs",
+      "hyperswitch/crates/router/src/core/fraud_check/operation/fraud_check_post.rs",
+      "hyperswitch/crates/router/src/core/fraud_check/operation/fraud_check_pre.rs",
+      "hyperswitch/crates/router/src/core/fraud_check/types.rs"
+    ]
+  },
+  {
+    "title": "Router Core Global Sales Management (GSM)",
+    "description": "Manages Global Sales Management (GSM) rules, including creation, retrieval, updates, and deletion.",
+    "files": [
+      "hyperswitch/crates/router/src/core/gsm.rs"
+    ]
+  },
+  {
+    "title": "Router Core Health Check",
+    "description": "Provides an interface and implementation for performing health checks across various components.",
+    "files": [
+      "hyperswitch/crates/router/src/core/health_check.rs",
+      "hyperswitch/crates/router/tests/health_check.rs"
+    ]
+  },
+  {
+    "title": "Router Core Subscriptions Invoice Handling",
+    "description": "Handles invoice-related operations within the subscription system.",
+    "files": [
+      "hyperswitch/crates/subscriptions/src/core/invoice_handler.rs"
+    ]
+  },
+  {
+    "title": "Router Core Locker Migration",
+    "description": "Handles the migration of payment methods to a new locker system.",
+    "files": [
+      "hyperswitch/crates/router/src/core/locker_migration.rs"
+    ]
+  },
+  {
+    "title": "Router Core Mandate Management",
+    "description": "Manages mandates including retrieval, revocation, and updates, along with related helper functions.",
+    "files": [
+      "hyperswitch/crates/router/src/core/mandate.rs",
+      "hyperswitch/crates/router/src/core/mandate/helpers.rs",
+      "hyperswitch/crates/router/src/core/mandate/utils.rs"
+    ]
+  },
+  {
+    "title": "Router Core Metrics",
+    "description": "Defines core metrics for the router.",
+    "files": [
+      "hyperswitch/crates/router/src/core/metrics.rs"
+    ]
+  },
+  {
+    "title": "Router Core Payment Link",
+    "description": "Handles the creation, retrieval, and management of secure payment links.",
+    "files": [
+      "hyperswitch/crates/router/src/core/payment_link.rs",
+      "hyperswitch/crates/router/src/core/payment_link/validator.rs",
+      "hyperswitch/crates/payment_link/src/lib.rs"
+    ]
+  },
+  {
+    "title": "Router Core Payment Method Balance",
+    "description": "Manages checking and applying payment method balances, particularly for gift cards, and persisting details in Redis.",
+    "files": [
+      "hyperswitch/crates/router/src/core/payment_method_balance.rs"
+    ]
+  },
+  {
+    "title": "Router Core Payment Methods",
+    "description": "Comprehensive module for managing payment methods, including creation, retrieval, updates, deletion, tokenization, and session handling.",
+    "files": [
+      "hyperswitch/crates/router/src/core/payment_methods.rs",
+      "hyperswitch/crates/router/src/core/payment_methods/access_token.rs",
+      "hyperswitch/crates/router/src/core/payment_methods/cards.rs",
+      "hyperswitch/crates/router/src/core/payment_methods/migration.rs",
+      "hyperswitch/crates/router/src/core/payment_methods/network_tokenization.rs",
+      "hyperswitch/crates/router/src/core/payment_methods/surcharge_decision_configs.rs",
+      "hyperswitch/crates/router/src/core/payment_methods/tokenize.rs",
+      "hyperswitch/crates/router/src/core/payment_methods/tokenize/card_executor.rs",
+      "hyperswitch/crates/router/src/core/payment_methods/tokenize/payment_method_executor.rs",
+      "hyperswitch/crates/router/src/core/payment_methods/transformers.rs",
+      "hyperswitch/crates/router/src/core/payment_methods/utils.rs",
+      "hyperswitch/crates/router/src/core/payment_methods/validator.rs"
+    ]
+  },
+  {
+    "title": "Router Core Payments",
+    "description": "Central module for payment processing, including authorization, capture, refunds, session management, and integration with various payment flows and services.",
+    "files": [
+      "hyperswitch/crates/router/src/core/payments.rs",
+      "hyperswitch/crates/router/src/core/payments/access_token.rs",
+      "hyperswitch/crates/router/src/core/payments/conditional_configs.rs",
+      "hyperswitch/crates/router/src/core/payments/customers.rs",
+      "hyperswitch/crates/router/src/core/payments/flows.rs",
+      "hyperswitch/crates/router/src/core/payments/flows/approve_flow.rs",
+      "hyperswitch/crates/router/src/core/payments/flows/authorize_flow.rs",
+      "hyperswitch/crates/router/src/core/payments/flows/cancel_flow.rs",
+      "hyperswitch/crates/router/src/core/payments/flows/cancel_post_capture_flow.rs",
+      "hyperswitch/crates/router/src/core/payments/flows/capture_flow.rs",
+      "hyperswitch/crates/router/src/core/payments/flows/complete_authorize_flow.rs",
+      "hyperswitch/crates/router/src/core/payments/flows/extend_authorization_flow.rs",
+      "hyperswitch/crates/router/src/core/payments/flows/external_vault_proxy_flow.rs",
+      "hyperswitch/crates/router/src/core/payments/flows/incremental_authorization_flow.rs",
+      "hyperswitch/crates/router/src/core/payments/flows/post_session_tokens_flow.rs",
+      "hyperswitch/crates/router/src/core/payments/flows/psync_flow.rs",
+      "hyperswitch/crates/router/src/core/payments/flows/reject_flow.rs",
+      "hyperswitch/crates/router/src/core/payments/flows/session_flow.rs",
+      "hyperswitch/crates/router/src/core/payments/flows/session_update_flow.rs",
+      "hyperswitch/crates/router/src/core/payments/flows/setup_mandate_flow.rs",
+      "hyperswitch/crates/router/src/core/payments/flows/update_metadata_flow.rs",
+      "hyperswitch/crates/router/src/core/payments/gateway.rs",
+      "hyperswitch/crates/router/src/core/payments/gateway/access_token_gateway.rs",
+      "hyperswitch/crates/router/src/core/payments/gateway/authorize_gateway.rs",
+      "hyperswitch/crates/router/src/core/payments/gateway/context.rs",
+      "hyperswitch/crates/router/src/core/payments/gateway/create_customer_gateway.rs",
+      "hyperswitch/crates/router/src/core/payments/gateway/create_order_gateway.rs",
+      "hyperswitch/crates/router/src/core/payments/gateway/payment_method_token_create_gateway.rs",
+      "hyperswitch/crates/router/src/core/payments/gateway/psync_gateway.rs",
+      "hyperswitch/crates/router/src/core/payments/gateway/session_token_gateway.rs",
+      "hyperswitch/crates/router/src/core/payments/gateway/setup_mandate.rs",
+      "hyperswitch/crates/router/src/core/payments/helpers.rs",
+      "hyperswitch/crates/router/src/core/payments/operations.rs",
+      "hyperswitch/crates/router/src/core/payments/operations/external_vault_proxy_payment_intent.rs",
+      "hyperswitch/crates/router/src/core/payments/operations/payment_approve.rs",
+      "hyperswitch/crates/router/src/core/payments/operations/payment_attempt_list.rs",
+      "hyperswitch/crates/router/src/core/payments/operations/payment_attempt_record.rs",
+      "hyperswitch/crates/router/src/core/payments/operations/payment_cancel.rs",
+      "hyperswitch/crates/router/src/core/payments/operations/payment_cancel_post_capture.rs",
+      "hyperswitch/crates/router/src/core/payments/operations/payment_cancel_v2.rs",
+      "hyperswitch/crates/router/src/core/payments/operations/payment_capture.rs",
+      "hyperswitch/crates/router/src/core/payments/operations/payment_capture_v2.rs",
+      "hyperswitch/crates/router/src/core/payments/operations/payment_complete_authorize.rs",
+      "hyperswitch/crates/router/src/core/payments/operations/payment_confirm.rs",
+      "hyperswitch/crates/router/src/core/payments/operations/payment_confirm_intent.rs",
+      "hyperswitch/crates/router/src/core/payments/operations/payment_create.rs",
+      "hyperswitch/crates/router/src/core/payments/operations/payment_create_intent.rs",
+      "hyperswitch/crates/router/src/core/payments/operations/payment_get.rs",
+      "hyperswitch/crates/router/src/core/payments/operations/payment_get_intent.rs",
+      "hyperswitch/crates/router/src/core/payments/operations/payment_post_session_tokens.rs",
+      "hyperswitch/crates/router/src/core/payments/operations/payment_reject.rs",
+      "hyperswitch/crates/router/src/core/payments/operations/payment_response.rs",
+      "hyperswitch/crates/router/src/core/payments/operations/payment_session.rs",
+      "hyperswitch/crates/router/src/core/payments/operations/payment_session_intent.rs",
+      "hyperswitch/crates/router/src/core/payments/operations/payment_start.rs",
+      "hyperswitch/crates/router/src/core/payments/operations/payment_status.rs",
+      "hyperswitch/crates/router/src/core/payments/operations/payment_update.rs",
+      "hyperswitch/crates/router/src/core/payments/operations/payment_update_intent.rs",
+      "hyperswitch/crates/router/src/core/payments/operations/payment_update_metadata.rs",
+      "hyperswitch/crates/router/src/core/payments/operations/payments_extend_authorization.rs",
+      "hyperswitch/crates/router/src/core/payments/operations/payments_incremental_authorization.rs",
+      "hyperswitch/crates/router/src/core/payments/operations/proxy_payments_intent.rs",
+      "hyperswitch/crates/router/src/core/payments/operations/tax_calculation.rs",
+      "hyperswitch/crates/router/src/core/payments/payment_methods.rs",
+      "hyperswitch/crates/router/src/core/payments/retry.rs",
+      "hyperswitch/crates/router/src/core/payments/routing.rs",
+      "hyperswitch/crates/router/src/core/payments/routing/transformers.rs",
+      "hyperswitch/crates/router/src/core/payments/routing/utils.rs",
+      "hyperswitch/crates/router/src/core/payments/session_operation.rs",
+      "hyperswitch/crates/router/src/core/payments/session_token.rs",
+      "hyperswitch/crates/router/src/core/payments/tokenization.rs",
+      "hyperswitch/crates/router/src/core/payments/transformers.rs",
+      "hyperswitch/crates/router/src/core/payments/types.rs",
+      "hyperswitch/crates/router/src/core/payments/vault.rs",
+      "hyperswitch/crates/router/tests/payments.rs",
+      "hyperswitch/crates/router/tests/payments2.rs"
+    ]
+  },
+  {
+    "title": "Subscriptions API Client",
+    "description": "API client for interacting with the payments service related to subscriptions.",
+    "files": [
+      "hyperswitch/crates/subscriptions/src/core/payments_api_client.rs"
+    ]
+  },
+  {
+    "title": "Payout Link Management",
+    "description": "Manages payout links, including initiation, filtering payout methods, and currency/country checks.",
+    "files": [
+      "hyperswitch/crates/router/src/core/payout_link.rs"
+    ]
+  },
+  {
+    "title": "Payout Core Logic",
+    "description": "Contains the core business logic for payouts, including creation, confirmation, retrieval, cancellation, and fulfillment.",
+    "files": [
+      "hyperswitch/crates/router/src/core/payouts.rs",
+      "hyperswitch/crates/router/src/core/payouts/access_token.rs",
+      "hyperswitch/crates/router/src/core/payouts/helpers.rs",
+      "hyperswitch/crates/router/src/core/payouts/retry.rs",
+      "hyperswitch/crates/router/src/core/payouts/transformers.rs",
+      "hyperswitch/crates/router/src/core/payouts/validator.rs",
+      "hyperswitch/crates/router/tests/payouts.rs"
+    ]
+  },
+  {
+    "title": "Payment Method Authentication (PM Auth)",
+    "description": "Manages payment method authentication flows, including creating link tokens and exchanging tokens.",
+    "files": [
+      "hyperswitch/crates/router/src/core/pm_auth.rs",
+      "hyperswitch/crates/router/src/core/pm_auth/helpers.rs",
+      "hyperswitch/crates/router/src/core/pm_auth/transformers.rs",
+      "hyperswitch/crates/pm_auth/src/types/api/auth_service.rs",
+      "hyperswitch/crates/router/src/types/pm_auth.rs"
+    ]
+  },
+  {
+    "title": "Polling Mechanism",
+    "description": "Handles the retrieval of polling statuses for asynchronous operations.",
+    "files": [
+      "hyperswitch/crates/router/src/core/poll.rs",
+      "hyperswitch/crates/router/src/types/api/poll.rs"
+    ]
+  },
+  {
+    "title": "Profile Acquirer Management",
+    "description": "Manages the creation and updates of acquirer profiles.",
+    "files": [
+      "hyperswitch/crates/router/src/core/profile_acquirer.rs"
+    ]
+  },
+  {
+    "title": "Proxy Service",
+    "description": "Core logic for proxy requests, including token interpolation and request execution.",
+    "files": [
+      "hyperswitch/crates/router/src/core/proxy.rs",
+      "hyperswitch/crates/router/src/core/proxy/utils.rs"
+    ]
+  },
+  {
+    "title": "Reconciliation Module",
+    "description": "Handles reconciliation requests, token generation, merchant account updates, and token verification.",
+    "files": [
+      "hyperswitch/crates/router/src/core/recon.rs"
+    ]
+  },
+  {
+    "title": "Refunds Core Logic",
+    "description": "Manages the lifecycle of refunds, including creation, retrieval, synchronization with gateways, and updates.",
+    "files": [
+      "hyperswitch/crates/router/src/core/refunds.rs",
+      "hyperswitch/crates/router/src/core/refunds_v2.rs"
+    ]
+  },
+  {
+    "title": "Relay Module",
+    "description": "Handles relay requests for refunds, including status synchronization with gateways.",
+    "files": [
+      "hyperswitch/crates/router/src/core/relay.rs",
+      "hyperswitch/crates/router/src/core/relay/utils.rs"
+    ]
+  },
+  {
+    "title": "Revenue Recovery",
+    "description": "Manages revenue recovery processes, including initiating and performing payments sync and workflow calculations.",
+    "files": [
+      "hyperswitch/crates/router/src/core/revenue_recovery.rs",
+      "hyperswitch/crates/router/src/core/revenue_recovery/api.rs",
+      "hyperswitch/crates/router/src/core/revenue_recovery/transformers.rs",
+      "hyperswitch/crates/router/src/core/revenue_recovery/types.rs",
+      "hyperswitch/crates/router/src/core/revenue_recovery_data_backfill.rs"
+    ]
+  },
+  {
+    "title": "Routing Logic",
+    "description": "Core routing algorithms and configurations, including dynamic routing, fallback mechanisms, and rule migration.",
+    "files": [
+      "hyperswitch/crates/router/src/core/routing.rs",
+      "hyperswitch/crates/router/src/core/routing/helpers.rs",
+      "hyperswitch/crates/router/src/core/routing/transformers.rs"
+    ]
+  },
+  {
+    "title": "Split Payments",
+    "description": "Handles the logic for splitting payments across multiple methods.",
+    "files": [
+      "hyperswitch/crates/router/src/core/split_payments.rs"
+    ]
+  },
+  {
+    "title": "Subscription Handling",
+    "description": "Manages subscription-related operations, including handling invoices and subscription states.",
+    "files": [
+      "hyperswitch/crates/subscriptions/src/core/subscription_handler.rs"
+    ]
+  },
+  {
+    "title": "Surcharge Decision Configuration",
+    "description": "Manages the configuration for surcharge decisions, including creation, update, deletion, and retrieval.",
+    "files": [
+      "hyperswitch/crates/router/src/core/surcharge_decision_config.rs"
+    ]
+  },
+  {
+    "title": "3DS Decision Rule Engine",
+    "description": "Implements the 3D Secure decision rule engine for authentication flows.",
+    "files": [
+      "hyperswitch/crates/router/src/core/three_ds_decision_rule.rs",
+      "hyperswitch/crates/router/src/core/three_ds_decision_rule/utils.rs"
+    ]
+  },
+  {
+    "title": "Tokenization",
+    "description": "Manages vault token creation, deletion, and retrieval for secure storage of payment information.",
+    "files": [
+      "hyperswitch/crates/router/src/core/tokenization.rs"
+    ]
+  },
+  {
+    "title": "Unified Authentication Service (UAS)",
+    "description": "Provides a unified interface for authentication services, including ClickToPay and external authentication methods.",
+    "files": [
+      "hyperswitch/crates/router/src/core/unified_authentication_service.rs",
+      "hyperswitch/crates/router/src/core/unified_authentication_service/types.rs",
+      "hyperswitch/crates/router/src/core/unified_authentication_service/utils.rs"
+    ]
+  },
+  {
+    "title": "Unified Connector Service (UCS)",
+    "description": "Centralized service for interacting with various payment connectors, handling requests and responses uniformly.",
+    "files": [
+      "hyperswitch/crates/router/src/core/unified_connector_service.rs",
+      "hyperswitch/crates/router/src/core/unified_connector_service/transformers.rs"
+    ]
+  },
+  {
+    "title": "User Management",
+    "description": "Comprehensive module for managing user accounts, authentication, roles, and profiles within the system.",
+    "files": [
+      "hyperswitch/crates/router/src/core/user.rs",
+      "hyperswitch/crates/router/src/core/user/dashboard_metadata.rs",
+      "hyperswitch/crates/router/src/core/user/sample_data.rs",
+      "hyperswitch/crates/router/src/core/user/theme.rs",
+      "hyperswitch/crates/router/src/core/user_role.rs",
+      "hyperswitch/crates/router/src/core/user_role/role.rs",
+      "hyperswitch/crates/router/src/types/domain/user.rs",
+      "hyperswitch/crates/router/src/types/domain/user/dashboard_metadata.rs",
+      "hyperswitch/crates/router/src/types/domain/user/decision_manager.rs",
+      "hyperswitch/crates/router/src/types/domain/user/user_authentication_method.rs",
+      "hyperswitch/crates/router/src/types/domain/user_key_store.rs",
+      "hyperswitch/crates/diesel_models/src/lib.rs",
+      "hyperswitch/crates/api_models/src/lib.rs",
+      "hyperswitch/crates/diesel_models/src/lib.rs",
+      "hyperswitch/crates/diesel_models/src/lib.rs"
+    ]
+  },
+  {
+    "title": "Core Utilities and Helpers",
+    "description": "Collection of utility functions and helper modules used across the router for common tasks like ID generation, data validation, and response construction.",
+    "files": [
+      "hyperswitch/crates/router/src/core/utils.rs",
+      "hyperswitch/crates/router/src/core/utils/refunds_transformers.rs",
+      "hyperswitch/crates/router/src/core/utils/refunds_validator.rs",
+      "hyperswitch/crates/common_utils/src/types.rs"
+    ]
+  },
+  {
+    "title": "Verification Module",
+    "description": "Handles verification processes, including Apple Pay merchant domain verification.",
+    "files": [
+      "hyperswitch/crates/router/src/core/verification.rs",
+      "hyperswitch/crates/router/src/core/verification/utils.rs",
+      "hyperswitch/crates/api_models/src/lib.rs"
+    ]
+  },
+  {
+    "title": "Connector Credential Verification",
+    "description": "Verifies credentials for various payment connectors.",
+    "files": [
+      "hyperswitch/crates/router/src/core/verify_connector.rs",
+      "hyperswitch/crates/api_models/src/lib.rs",
+      "hyperswitch/crates/router/src/types/api/verify_connector.rs",
+      "hyperswitch/crates/router/src/types/api/verify_connector/paypal.rs",
+      "hyperswitch/crates/router/src/types/api/verify_connector/stripe.rs"
+    ]
+  },
+  {
+    "title": "Webhooks Module",
+    "description": "Manages incoming and outgoing webhooks, including event creation, trigger mechanisms, and network tokenization webhooks.",
+    "files": [
+      "hyperswitch/crates/router/src/core/webhooks.rs",
+      "hyperswitch/crates/router/src/core/webhooks/incoming.rs",
+      "hyperswitch/crates/router/src/core/webhooks/incoming_v2.rs",
+      "hyperswitch/crates/router/src/core/webhooks/network_tokenization_incoming.rs",
+      "hyperswitch/crates/router/src/core/webhooks/outgoing.rs",
+      "hyperswitch/crates/router/src/core/webhooks/outgoing_v2.rs",
+      "hyperswitch/crates/router/src/core/webhooks/recovery_incoming.rs",
+      "hyperswitch/crates/router/src/core/webhooks/types.rs",
+      "hyperswitch/crates/router/src/core/webhooks/utils.rs",
+      "hyperswitch/crates/router/src/core/webhooks/webhook_events.rs",
+      "hyperswitch/crates/router/src/types/api/webhook_events.rs",
+      "hyperswitch/crates/router/src/types/api/webhooks.rs",
+      "hyperswitch/crates/api_models/src/lib.rs"
+    ]
+  },
+  {
+    "title": "Common Types",
+    "description": "Common data structures and enums used across the codebase.",
+    "files": [
+      "hyperswitch/crates/common_types/src/lib.rs",
+      "hyperswitch/crates/common_utils/src/types.rs",
+      "hyperswitch/crates/common_utils/src/types/primitive_wrappers.rs",
+      "hyperswitch/crates/common_utils/src/types/user.rs",
+      "hyperswitch/crates/common_utils/src/types/user/core.rs",
+      "hyperswitch/crates/common_utils/src/types/user/theme.rs"
+    ]
+  },
+  {
+    "title": "Constraint Graph Utilities",
+    "description": "Utilities for managing constraint graphs in decision-making processes.",
+    "files": [
+      "hyperswitch/crates/hyperswitch_constraint_graph/src/lib.rs",
+      "hyperswitch/crates/hyperswitch_constraint_graph/src/graph.rs"
+    ]
+  },
+  {
+    "title": "Smithy Core",
+    "description": "Core functionalities for Smithy model generation and processing.",
+    "files": [
+      "hyperswitch/crates/smithy-core/src/lib.rs"
+    ]
+  },
+  {
+    "title": "Common Enums",
+    "description": "Shared enumerations for various entities and states across the Hyperswitch platform.",
+    "files": [
+      "hyperswitch/crates/common_enums/src/enums/accounts.rs",
+      "hyperswitch/crates/common_enums/src/enums/payments.rs",
+      "hyperswitch/crates/common_enums/src/enums/ui.rs",
+      "hyperswitch/crates/common_enums/src/enums.rs"
+    ]
+  },
+  {
+    "title": "Router Environment",
+    "description": "Environment-related utilities and configurations for the router.",
+    "files": [
+      "hyperswitch/crates/router_env/src/env.rs",
+      "hyperswitch/crates/router_env/src/lib.rs",
+      "hyperswitch/crates/router_env/src/logger/config.rs",
+      "hyperswitch/crates/router_env/src/logger/defaults.rs",
+      "hyperswitch/crates/router_env/src/logger/formatter.rs",
+      "hyperswitch/crates/router_env/src/logger/setup.rs",
+      "hyperswitch/crates/router_env/src/logger/storage.rs",
+      "hyperswitch/crates/router_env/src/logger/types.rs",
+      "hyperswitch/crates/router_env/tests/logger.rs"
+    ]
+  },
+  {
+    "title": "Events Logging and Messaging",
+    "description": "Handles various types of events for logging and messaging, including API events, audit events, and connector API logs.",
+    "files": [
+      "hyperswitch/crates/router/src/events/api_logs.rs",
+      "hyperswitch/crates/router/src/events/audit_events.rs",
+      "hyperswitch/crates/router/src/events/connector_api_logs.rs",
+      "hyperswitch/crates/router/src/events/event_logger.rs",
+      "hyperswitch/crates/router/src/events/outgoing_webhook_logs.rs",
+      "hyperswitch/crates/router/src/events/routing_api_logs.rs"
+    ]
+  },
+  {
+    "title": "KGraph Utilities",
+    "description": "Provides utility functions for KGraph, including evaluation benchmarks and error handling.",
+    "files": [
+      "hyperswitch/crates/kgraph_utils/benches/evaluation.rs",
+      "hyperswitch/crates/kgraph_utils/src/lib.rs",
+      "hyperswitch/crates/kgraph_utils/src/mca.rs"
+    ]
+  },
+  {
+    "title": "Common Crypto Utilities",
+    "description": "Cryptographic utility functions for signing, verifying, encoding, decoding, and generating random data.",
+    "files": [
+      "hyperswitch/crates/common_utils/src/crypto.rs"
+    ]
+  },
+  {
+    "title": "Database Interactions",
+    "description": "Database interaction modules for various entities, including address, API keys, authentication, authorization, blocklist, business profile, callback mapper, capture, configs, customers, dashboard metadata, dispute, dynamic routing stats, ephemeral key, events, file, fraud check, generic link, GSM, health check, hyperswitch AI interaction, Kafka store, locker mock-up, mandate, merchant account, merchant connector account, merchant key store, organization, payment link, payment method session, refund, relay, reverse lookup, role, routing algorithm, unified translations, user, user authentication method, user key store, and user role.",
+    "files": [
+      "hyperswitch/crates/router/src/db/address.rs",
+      "hyperswitch/crates/router/src/db/api_keys.rs",
+      "hyperswitch/crates/router/src/db/authentication.rs",
+      "hyperswitch/crates/router/src/db/authorization.rs",
+      "hyperswitch/crates/router/src/db/blocklist.rs",
+      "hyperswitch/crates/router/src/db/blocklist_fingerprint.rs",
+      "hyperswitch/crates/router/src/db/blocklist_lookup.rs",
+      "hyperswitch/crates/router/src/db/business_profile.rs",
+      "hyperswitch/crates/router/src/db/callback_mapper.rs",
+      "hyperswitch/crates/router/src/db/capture.rs",
+      "hyperswitch/crates/router/src/db/configs.rs",
+      "hyperswitch/crates/router/src/db/customers.rs",
+      "hyperswitch/crates/router/src/db/dashboard_metadata.rs",
+      "hyperswitch/crates/router/src/db/dispute.rs",
+      "hyperswitch/crates/router/src/db/dynamic_routing_stats.rs",
+      "hyperswitch/crates/router/src/db/ephemeral_key.rs",
+      "hyperswitch/crates/router/src/db/events.rs",
+      "hyperswitch/crates/router/src/db/file.rs",
+      "hyperswitch/crates/router/src/db/fraud_check.rs",
+      "hyperswitch/crates/router/src/db/generic_link.rs",
+      "hyperswitch/crates/router/src/db/gsm.rs",
+      "hyperswitch/crates/router/src/db/health_check.rs",
+      "hyperswitch/crates/router/src/db/hyperswitch_ai_interaction.rs",
+      "hyperswitch/crates/router/src/db/kafka_store.rs",
+      "hyperswitch/crates/router/src/db/locker_mock_up.rs",
+      "hyperswitch/crates/router/src/db/mandate.rs",
+      "hyperswitch/crates/router/src/db/merchant_account.rs",
+      "hyperswitch/crates/router/src/db/merchant_connector_account.rs",
+      "hyperswitch/crates/router/src/db/merchant_key_store.rs",
+      "hyperswitch/crates/router/src/db/organization.rs",
+      "hyperswitch/crates/router/src/db/payment_link.rs",
+      "hyperswitch/crates/router/src/db/payment_method_session.rs",
+      "hyperswitch/crates/router/src/db/refund.rs",
+      "hyperswitch/crates/router/src/db/relay.rs",
+      "hyperswitch/crates/router/src/db/reverse_lookup.rs",
+      "hyperswitch/crates/router/src/db/role.rs",
+      "hyperswitch/crates/router/src/db/routing_algorithm.rs",
+      "hyperswitch/crates/router/src/db/unified_translations.rs",
+      "hyperswitch/crates/router/src/db/user.rs",
+      "hyperswitch/crates/router/src/db/user/sample_data.rs",
+      "hyperswitch/crates/router/src/db/user/theme.rs",
+      "hyperswitch/crates/router/src/db/user_authentication_method.rs",
+      "hyperswitch/crates/router/src/db/user_key_store.rs",
+      "hyperswitch/crates/router/src/db/user_role.rs"
+    ]
+  },
+  {
+    "title": "Drainer Service",
+    "description": "Core logic for the drainer service, responsible for handling stream data, executing queries, and managing handler lifecycle.",
+    "files": [
+      "hyperswitch/crates/drainer/src/lib.rs"
+    ]
+  },
+  {
+    "title": "Development Utilities",
+    "description": "Contains various development utilities, including CLI tools (hsdev), common macros, and test helpers.",
+    "files": [
+      "hyperswitch/crates/hsdev/src/main.rs"
+    ]
+  },
+  {
+    "title": "Macros and Code Generation",
+    "description": "Provides procedural macros for code generation, such as those for API error handling, Diesel ORM, permission generation, schema validation, and encryption utilities.",
+    "files": [
+      "hyperswitch/crates/euclid_macros/src/lib.rs",
+      "hyperswitch/crates/euclid_macros/src/inner/enum_nums.rs",
+      "hyperswitch/crates/euclid_macros/src/inner/knowledge.rs",
+      "hyperswitch/crates/router_derive/src/macros/api_error.rs",
+      "hyperswitch/crates/router_derive/src/macros/api_error/helpers.rs",
+      "hyperswitch/crates/router_derive/src/macros/diesel.rs",
+      "hyperswitch/crates/router_derive/src/macros/generate_permissions.rs",
+      "hyperswitch/crates/router_derive/src/macros/generate_schema.rs",
+      "hyperswitch/crates/router_derive/src/macros/helpers.rs",
+      "hyperswitch/crates/common_utils/src/macros.rs",
+      "hyperswitch/crates/router_derive/src/macros/misc.rs",
+      "hyperswitch/crates/router_derive/src/macros/operation.rs",
+      "hyperswitch/crates/router_derive/src/macros/schema.rs",
+      "hyperswitch/crates/router_derive/src/macros/schema/helpers.rs",
+      "hyperswitch/crates/router_derive/src/macros/to_encryptable.rs",
+      "hyperswitch/crates/router_derive/src/macros/try_get_enum.rs"
+    ]
+  },
+  {
+    "title": "ID Type Management",
+    "description": "Manages the definition, generation, and serialization of various ID types used across the system, including global IDs, API keys, and merchant IDs.",
+    "files": [
+      "hyperswitch/crates/common_utils/src/id_type.rs",
+      "hyperswitch/crates/common_utils/src/id_type/api_key.rs",
+      "hyperswitch/crates/common_utils/src/id_type/authentication.rs",
+      "hyperswitch/crates/common_utils/src/id_type/client_secret.rs",
+      "hyperswitch/crates/common_utils/src/id_type/customer.rs",
+      "hyperswitch/crates/common_utils/src/id_type/global_id.rs",
+      "hyperswitch/crates/common_utils/src/id_type/global_id/customer.rs",
+      "hyperswitch/crates/common_utils/src/id_type/global_id/payment.rs",
+      "hyperswitch/crates/common_utils/src/id_type/global_id/payment_methods.rs",
+      "hyperswitch/crates/common_utils/src/id_type/global_id/refunds.rs",
+      "hyperswitch/crates/common_utils/src/id_type/global_id/token.rs",
+      "hyperswitch/crates/common_utils/src/id_type/invoice.rs",
+      "hyperswitch/crates/common_utils/src/id_type/merchant.rs",
+      "hyperswitch/crates/common_utils/src/id_type/merchant_connector_account.rs",
+      "hyperswitch/crates/common_utils/src/id_type/organization.rs",
+      "hyperswitch/crates/common_utils/src/id_type/payment.rs",
+      "hyperswitch/crates/common_utils/src/id_type/profile.rs",
+      "hyperswitch/crates/common_utils/src/id_type/profile_acquirer.rs",
+      "hyperswitch/crates/common_utils/src/id_type/relay.rs",
+      "hyperswitch/crates/common_utils/src/id_type/routing.rs",
+      "hyperswitch/crates/common_utils/src/id_type/subscription.rs",
+      "hyperswitch/crates/common_utils/src/id_type/tenant.rs",
+      "hyperswitch/crates/common_utils/src/id_type/webhook_endpoint.rs"
+    ]
+  },
+  {
+    "title": "Link Utilities",
+    "description": "Provides utilities for generating, validating, and managing various types of links (e.g., payment links, payout links), including domain validation.",
+    "files": [
+      "hyperswitch/crates/common_utils/src/link_utils.rs"
+    ]
+  },
+  {
+    "title": "Metrics Utilities",
+    "description": "Provides utility functions for recording and managing metrics within the application, including operation timing.",
+    "files": [
+      "hyperswitch/crates/analytics/src/metrics/request.rs",
+      "hyperswitch/crates/injector/src/metrics.rs",
+      "hyperswitch/crates/common_utils/src/metrics/utils.rs",
+      "hyperswitch/crates/router_env/src/metrics.rs"
+    ]
+  },
+  {
+    "title": "New Type Definitions",
+    "description": "Defines new types and wrappers for various data structures, particularly for masked sensitive information like bank accounts, emails, and phone numbers.",
+    "files": [
+      "hyperswitch/crates/common_utils/src/new_type.rs"
+    ]
+  },
+  {
+    "title": "OpenAPI Documentation",
+    "description": "Generates OpenAPI specifications for the API, including API versioning and security definitions.",
+    "files": [
+      "hyperswitch/crates/openapi/src/openapi.rs",
+      "hyperswitch/crates/openapi/src/openapi_v2.rs"
+    ]
+  },
+  {
+    "title": "PII Management",
+    "description": "Handles Personally Identifiable Information (PII), including masking strategies and validation for sensitive data like phone numbers and emails.",
+    "files": [
+      "hyperswitch/crates/common_utils/src/pii.rs"
+    ]
+  },
+  {
+    "title": "Percentage Handling",
+    "description": "Provides utilities and tests for handling percentage values, including validation for range and precision.",
+    "files": [
+      "hyperswitch/crates/common_utils/tests/percentage.rs"
+    ]
+  },
+  {
+    "title": "Integration Tests (General)",
+    "description": "General integration tests for various modules and functionalities within the router, including merchant account creation and refund scenarios.",
+    "files": [
+      "hyperswitch/crates/router/tests/integration_demo.rs"
+    ]
+  },
+  {
+    "title": "Router API Types",
+    "description": "Defines the API request and response structures for various router functionalities.",
+    "files": [
+      "hyperswitch/crates/router/src/types/api.rs",
+      "hyperswitch/crates/router/src/types/api/admin.rs",
+      "hyperswitch/crates/router/src/types/api/api_keys.rs",
+      "hyperswitch/crates/router/src/types/api/authentication.rs",
+      "hyperswitch/crates/router/src/types/api/authentication_v2.rs",
+      "hyperswitch/crates/router/src/types/api/configs.rs",
+      "hyperswitch/crates/router/src/types/api/connector_mapping.rs",
+      "hyperswitch/crates/router/src/types/api/connector_onboarding/paypal.rs",
+      "hyperswitch/crates/router/src/types/api/customers.rs",
+      "hyperswitch/crates/router/src/types/api/disputes.rs",
+      "hyperswitch/crates/router/src/types/api/disputes_v2.rs",
+      "hyperswitch/crates/router/src/types/api/enums.rs",
+      "hyperswitch/crates/router/src/types/api/ephemeral_key.rs",
+      "hyperswitch/crates/router/src/types/api/feature_matrix.rs",
+      "hyperswitch/crates/router/src/types/api/files.rs",
+      "hyperswitch/crates/router/src/types/api/files_v2.rs",
+      "hyperswitch/crates/router/src/types/api/fraud_check.rs",
+      "hyperswitch/crates/router/src/types/api/fraud_check_v2.rs",
+      "hyperswitch/crates/router/src/types/api/mandates.rs",
+      "hyperswitch/crates/router/src/types/api/payment_link.rs",
+      "hyperswitch/crates/router/src/types/api/payment_methods.rs",
+      "hyperswitch/crates/router/src/types/api/payments.rs",
+      "hyperswitch/crates/router/src/types/api/payments_v2.rs",
+      "hyperswitch/crates/router/src/types/api/payouts.rs",
+      "hyperswitch/crates/router/src/types/api/payouts_v2.rs",
+      "hyperswitch/crates/router/src/types/api/refunds.rs",
+      "hyperswitch/crates/router/src/types/api/refunds_v2.rs",
+      "hyperswitch/crates/router/src/types/api/routing.rs"
+    ]
+  },
+  {
+    "title": "Router Authentication Types",
+    "description": "Defines internal data structures for authentication flows within the router.",
+    "files": [
+      "hyperswitch/crates/router/src/types/authentication.rs"
+    ]
+  },
+  {
+    "title": "Connector Transformers (Router)",
+    "description": "Provides data transformation utilities for converting connector-specific data within the router.",
+    "files": [
+      "hyperswitch/crates/router/src/types/connector_transformers.rs"
+    ]
+  },
+  {
+    "title": "Router Domain Models",
+    "description": "Core domain models for the router, including addresses, events, merchant connector accounts, and payment-related data.",
+    "files": [
+      "hyperswitch/crates/router/src/types/domain.rs",
+      "hyperswitch/crates/router/src/types/domain/address.rs",
+      "hyperswitch/crates/router/src/types/domain/event.rs",
+      "hyperswitch/crates/router/src/types/domain/merchant_connector_account.rs",
+      "hyperswitch/crates/router/src/types/domain/payments.rs",
+      "hyperswitch/crates/router/src/types/domain/types.rs"
+    ]
+  },
+  {
+    "title": "Router Fraud Check Types",
+    "description": "Internal types and data structures related to fraud check processing in the router.",
+    "files": [
+      "hyperswitch/crates/router/src/types/fraud_check.rs"
+    ]
+  },
+  {
+    "title": "Key Manager Types",
+    "description": "Defines types and interfaces for key management operations, including encryption and decryption requests/responses.",
+    "files": [
+      "hyperswitch/crates/common_utils/src/types/keymanager.rs"
+    ]
+  },
+  {
+    "title": "Injector Types",
+    "description": "Internal data structures for the injector module.",
+    "files": [
+      "hyperswitch/crates/injector/src/types.rs"
+    ]
+  },
+  {
+    "title": "Router Payment Method Types",
+    "description": "Defines internal types for payment method handling within the router, including vaulting interfaces and network tokenization.",
+    "files": [
+      "hyperswitch/crates/router/src/types/payment_methods.rs"
+    ]
+  },
+  {
+    "title": "Router Storage Types",
+    "description": "Internal data structures for database storage within the router, mirroring Diesel models and updates.",
+    "files": [
+      "hyperswitch/crates/router/src/types/storage.rs",
+      "hyperswitch/crates/router/src/types/storage/address.rs",
+      "hyperswitch/crates/router/src/types/storage/api_keys.rs",
+      "hyperswitch/crates/router/src/types/storage/authentication.rs",
+      "hyperswitch/crates/router/src/types/storage/authorization.rs",
+      "hyperswitch/crates/router/src/types/storage/blocklist.rs",
+      "hyperswitch/crates/router/src/types/storage/blocklist_fingerprint.rs",
+      "hyperswitch/crates/router/src/types/storage/blocklist_lookup.rs",
+      "hyperswitch/crates/router/src/types/storage/business_profile.rs",
+      "hyperswitch/crates/router/src/types/storage/callback_mapper.rs",
+      "hyperswitch/crates/router/src/types/storage/capture.rs",
+      "hyperswitch/crates/router/src/types/storage/cards_info.rs",
+      "hyperswitch/crates/router/src/types/storage/configs.rs",
+      "hyperswitch/crates/router/src/types/storage/customers.rs",
+      "hyperswitch/crates/router/src/types/storage/dashboard_metadata.rs",
+      "hyperswitch/crates/router/src/types/storage/dispute.rs",
+      "hyperswitch/crates/router/src/types/storage/dynamic_routing_stats.rs",
+      "hyperswitch/crates/router/src/types/storage/enums.rs",
+      "hyperswitch/crates/router/src/types/storage/ephemeral_key.rs",
+      "hyperswitch/crates/router/src/types/storage/events.rs",
+      "hyperswitch/crates/router/src/types/storage/file.rs",
+      "hyperswitch/crates/router/src/types/storage/fraud_check.rs",
+      "hyperswitch/crates/router/src/types/storage/generic_link.rs",
+      "hyperswitch/crates/router/src/types/storage/gsm.rs",
+      "hyperswitch/crates/router/src/types/storage/hyperswitch_ai_interaction.rs",
+      "hyperswitch/crates/router/src/types/storage/kv.rs",
+      "hyperswitch/crates/router/src/types/storage/locker_mock_up.rs",
+      "hyperswitch/crates/router/src/types/storage/mandate.rs",
+      "hyperswitch/crates/router/src/types/storage/merchant_account.rs",
+      "hyperswitch/crates/router/src/types/storage/merchant_connector_account.rs",
+      "hyperswitch/crates/router/src/types/storage/merchant_key_store.rs",
+      "hyperswitch/crates/router/src/types/storage/payment_attempt.rs",
+      "hyperswitch/crates/router/src/types/storage/payment_link.rs",
+      "hyperswitch/crates/router/src/types/storage/payment_method.rs",
+      "hyperswitch/crates/router/src/types/storage/payout_attempt.rs",
+      "hyperswitch/crates/router/src/types/storage/payouts.rs",
+      "hyperswitch/crates/router/src/types/storage/refund.rs",
+      "hyperswitch/crates/router/src/types/storage/revenue_recovery.rs",
+      "hyperswitch/crates/router/src/types/storage/revenue_recovery_redis_operation.rs",
+      "hyperswitch/crates/router/src/types/storage/reverse_lookup.rs",
+      "hyperswitch/crates/router/src/types/storage/role.rs",
+      "hyperswitch/crates/router/src/types/storage/routing_algorithm.rs",
+      "hyperswitch/crates/router/src/types/storage/unified_translations.rs",
+      "hyperswitch/crates/router/src/types/storage/user.rs",
+      "hyperswitch/crates/router/src/types/storage/user_authentication_method.rs",
+      "hyperswitch/crates/router/src/types/storage/user_role.rs",
+      "hyperswitch/crates/subscriptions/src/types/storage/invoice_sync.rs"
+    ]
+  },
+  {
+    "title": "Router Transformers",
+    "description": "General data transformation utilities within the router, handling conversions between API models, domain models, and storage models.",
+    "files": [
+      "hyperswitch/crates/router/src/types/transformers.rs"
+    ]
+  },
+  {
+    "title": "Card Validation",
+    "description": "Utilities and data structures for card number validation and network token handling.",
+    "files": [
+      "hyperswitch/crates/cards/src/lib.rs",
+      "hyperswitch/crates/cards/src/validate.rs"
+    ]
+  },
+  {
+    "title": "Common Validation Utilities",
+    "description": "General validation functions for common data types like email, phone numbers, and domain names, including XSS/SQLi checks.",
+    "files": [
+      "hyperswitch/crates/common_utils/src/lib.rs",
+      "hyperswitch/crates/common_utils/src/validation.rs"
+    ]
+  },
+  {
+    "title": "External Vault Metadata",
+    "description": "Handles metadata processing for external vaults, including extraction and error handling.",
+    "files": [
+      "hyperswitch/crates/injector/src/lib.rs",
+      "hyperswitch/crates/injector/src/vault_metadata.rs"
+    ]
+  },
+  {
+    "title": "Router Utilities",
+    "description": "A collection of miscellaneous utility functions and helper modules for common tasks within the router, including chat, connector onboarding, currency conversion, database utilities, and storage partitioning.",
+    "files": [
+      "hyperswitch/crates/router/src/utils/chat.rs",
+      "hyperswitch/crates/router/src/utils/connector_onboarding.rs",
+      "hyperswitch/crates/router/src/utils/connector_onboarding/paypal.rs",
+      "hyperswitch/crates/router/src/utils/currency.rs",
+      "hyperswitch/crates/router/src/utils/db_utils.rs",
+      "hyperswitch/crates/router/src/utils.rs",
+      "hyperswitch/crates/router/src/utils/ext_traits.rs",
+      "hyperswitch/crates/router/src/utils/storage_partitioning.rs",
+      "hyperswitch/crates/router/src/utils/user.rs",
+      "hyperswitch/crates/router/src/utils/user/dashboard_metadata.rs",
+      "hyperswitch/crates/router/src/utils/user/password.rs",
+      "hyperswitch/crates/router/src/utils/user/sample_data.rs",
+      "hyperswitch/crates/router/src/utils/user/theme.rs",
+      "hyperswitch/crates/router/src/utils/user/two_factor_auth.rs",
+      "hyperswitch/crates/router/src/utils/user_role.rs",
+      "hyperswitch/crates/router/src/utils/verify_connector.rs"
+    ]
+  },
+  {
+    "title": "Router Workflows",
+    "description": "Defines various workflows within the router, handling tasks such as API key expiry, payout account attachment, dispute list processing, invoice synchronization, outgoing webhook retries, payment method status updates, payment synchronization, dispute processing, refund routing, revenue recovery, and tokenized data deletion.",
+    "files": [
+      "hyperswitch/crates/router/src/workflows/api_key_expiry.rs",
+      "hyperswitch/crates/router/src/workflows/attach_payout_account_workflow.rs",
+      "hyperswitch/crates/router/src/workflows/dispute_list.rs",
+      "hyperswitch/crates/router/src/workflows/invoice_sync.rs",
+      "hyperswitch/crates/router/src/workflows/outgoing_webhook_retry.rs",
+      "hyperswitch/crates/router/src/workflows/payment_method_status_update.rs",
+      "hyperswitch/crates/router/src/workflows/payment_sync.rs",
+      "hyperswitch/crates/router/src/workflows/process_dispute.rs",
+      "hyperswitch/crates/router/src/workflows/refund_router.rs",
+      "hyperswitch/crates/router/src/workflows/revenue_recovery.rs",
+      "hyperswitch/crates/router/src/workflows/tokenized_data.rs"
+    ]
+  }
+]
